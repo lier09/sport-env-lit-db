@@ -1892,6 +1892,12 @@ async function supaLoadData(){
     /* 直接访问无需token */
     manifestResponse=await supaFetch(base+"manifest.json",{headers:headers});
   }
+  if(manifestResponse.status===402){
+    base="./public-literature/";
+    headers={};
+    manifestResponse=await supaFetch(base+"manifest.json",{cache:"no-cache"});
+    if(!manifestResponse.ok)throw new Error("Public snapshot unavailable (HTTP "+manifestResponse.status+")");
+  }
   var manifest=null,missingManifest=manifestResponse.status===404;
   if(manifestResponse.status===400){
     var missingBody;try{missingBody=await manifestResponse.clone().json();}catch(e){}
